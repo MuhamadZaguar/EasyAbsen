@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Guru</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard">
+<div class="page">
+    <div class="app-header">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 100 100">
+                <rect x="10" y="10" width="80" height="80" rx="15" fill="#2d89ef"/>
+                <path d="M30 52 L45 67 L70 38"
+                      stroke="white"
+                      stroke-width="8"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="app-title">
+            <h1>ESYABSEN</h1>
+            <small>Easy & Smart Attendance System</small>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Dashboard Guru</h2>
+        <p id="infoGuru" class="subtext"></p>
+        <p class="subtext">Lihat rekap kehadiran siswa berdasarkan filter.</p>
+
+        <div class="filters">
+            <div class="field">
+                <label for="filterKelas" id="labelFilterKelas">Filter Kelas</label>
+                <select id="filterKelas" aria-label="Filter Kelas" aria-labelledby="labelFilterKelas" title="Filter Kelas" onchange="tampilkanRekapGuru()">
+                    <option value="all">Semua Kelas</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="filterNama" id="labelFilterNama">Filter Nama Siswa</label>
+                <select id="filterNama" aria-label="Filter Nama Siswa" aria-labelledby="labelFilterNama" title="Filter Nama Siswa" onchange="tampilkanRekapGuru()">
+                    <option value="all">Semua Siswa</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="filterTanggalDari" id="labelFilterTanggalDari">Tanggal Dari</label>
+                <input type="date" id="filterTanggalDari" aria-label="Tanggal Dari" aria-labelledby="labelFilterTanggalDari" title="Tanggal Dari" onchange="tampilkanRekapGuru()">
+            </div>
+            <div class="field">
+                <label for="filterTanggalSampai" id="labelFilterTanggalSampai">Tanggal Sampai</label>
+                <input type="date" id="filterTanggalSampai" aria-label="Tanggal Sampai" aria-labelledby="labelFilterTanggalSampai" title="Tanggal Sampai" onchange="tampilkanRekapGuru()">
+            </div>
+            <div class="field">
+                <label for="filterStatus" id="labelFilterStatus">Filter Status</label>
+                <select id="filterStatus" aria-label="Filter Status" aria-labelledby="labelFilterStatus" title="Filter Status" onchange="tampilkanRekapGuru()">
+                    <option value="all">Semua Status</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Alfa">Alfa</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>&nbsp;</label>
+                <button type="button" onclick="resetFilter()" class="button-inline btn-reset-filter">Reset Filter</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Kelas</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="rekapAbsensi">
+                    <!-- Data muncul di sini -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Cek apakah user adalah guru
+    const role = localStorage.getItem("role");
+    if (role !== "guru") {
+        alert("Akses ditolak! Anda harus login sebagai guru.");
+        window.location.href = "login.html";
+    }
+
+    // Tampilkan info guru
+    const namaGuru = localStorage.getItem("namaGuru");
+    const kelasGuru = localStorage.getItem("kelasGuru");
+    if (namaGuru && kelasGuru) {
+        document.getElementById("infoGuru").innerText = `Selamat datang, ${namaGuru} | Kelas yang diampu: ${kelasGuru}`;
+    }
+
+    // Inisialisasi kelas default jika belum ada
+    if (!localStorage.getItem("dataKelas") || JSON.parse(localStorage.getItem("dataKelas")).length === 0) {
+        const kelasDefault = ["X RPL 1", "X RPL 2", "XI RPL 1"];
+        localStorage.setItem("dataKelas", JSON.stringify(kelasDefault));
+    }
+    
+    isiFilterKelasGuru();
+    isiFilterNamaGuru();
+    tampilkanRekapGuru();
+</script>
+</body>
+</html>

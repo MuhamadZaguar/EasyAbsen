@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EASYABSEN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+<div class="card">
+    <div class="app-header">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 100 100">
+                <rect x="10" y="10" width="80" height="80" rx="15" fill="#2d89ef"/>
+                <path d="M30 52 L45 67 L70 38"
+                      stroke="white"
+                      stroke-width="8"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="app-title">
+            <h1>ESYABSEN</h1>
+            <small>Easy & Smart Attendance System</small>
+        </div>
+    </div>
+    <hr>
+    <h2>Login</h2>
+
+    <form onsubmit="login(event)">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+
+        <select id="role" required aria-label="Login sebagai" title="Login sebagai" onchange="toggleKelasSelect()">
+            <option value="">-- Login sebagai --</option>
+            <option value="admin">Admin</option>
+            <option value="guru">Guru</option>
+            <option value="user">User (Siswa)</option>
+        </select>
+        <select id="kelas" aria-label="Pilih Kelas" title="Pilih Kelas" class="kelas-select-hidden">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="X RPL 1">X RPL 1</option>
+            <option value="X RPL 2">X RPL 2</option>
+            <option value="XI RPL 1">XI RPL 1</option>
+            <option value="XI RPL 2">XI RPL 2</option>
+        </select>
+
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Inisialisasi kelas default jika belum ada
+    if (!localStorage.getItem("dataKelas") || JSON.parse(localStorage.getItem("dataKelas")).length === 0) {
+        const kelasDefault = ["X RPL 1", "X RPL 2", "XI RPL 1"];
+        localStorage.setItem("dataKelas", JSON.stringify(kelasDefault));
+    }
+    isiSelectKelas();
+</script>
+</body>
+</html>

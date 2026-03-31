@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Siswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard">
+<div class="page">
+    <div class="app-header">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 100 100">
+                <rect x="10" y="10" width="80" height="80" rx="15" fill="#2d89ef"/>
+                <path d="M30 52 L45 67 L70 38"
+                      stroke="white"
+                      stroke-width="8"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="app-title">
+            <h1>ESYABSEN</h1>
+            <small>Easy & Smart Attendance System</small>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Dashboard Siswa</h2>
+        <p class="subtext">Lihat identitas dan perbarui status kehadiran.</p>
+        <p id="infoSiswa"></p>
+        <p id="namaSiswa"></p>
+    </div>
+
+    <div class="card-dashboard">
+        <label for="status">Status Kehadiran</label>
+        <select id="status" aria-label="Status Kehadiran" title="Status Kehadiran">
+            <option value="Hadir">Hadir</option>
+            <option value="Izin">Izin</option>
+            <option value="Sakit">Sakit</option>
+            <option value="Alfa">Alfa</option>
+        </select>
+
+        <button onclick="simpanAbsensi()">Simpan Absensi</button>
+
+        <p id="info"></p>
+    </div>
+
+    <div class="actions">
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    document.getElementById("infoSiswa").innerText =
+        "Nama: " + localStorage.getItem("namaSiswa") +
+        " | Kelas: " + localStorage.getItem("kelasSiswa");
+
+    document.getElementById("namaSiswa").innerText =
+        "Nama Siswa: " + localStorage.getItem("namaSiswa");
+
+    cekAbsensiHariIni();
+</script>
+</body>
+</html>

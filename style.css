@@ -1,0 +1,485 @@
+/* Import font modern */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Menggunakan gradien sesuai mockup */
+    background: linear-gradient(135deg, #4A90E2 0%, #9013FE 100%);
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95); /* Sedikit transparan agar terlihat mewah */
+    padding: 40px;
+    width: 350px;
+    border-radius: 20px; /* Lebih membulat */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efek melayang saat hover */
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Styling Input & Select */
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 15px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    box-sizing: border-box; /* Agar padding tidak merusak lebar */
+    outline: none;
+    transition: all 0.3s ease;
+    background: #fdfdfd;
+}
+
+input:focus, select:focus {
+    border-color: #764ba2;
+    box-shadow: 0 0 8px rgba(118, 75, 162, 0.2);
+}
+
+/* Styling Tombol Utama */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background: linear-gradient(to right, #4A90E2, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: linear-gradient(to right, #357ABD, #5a3782);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.button-inline {
+    width: auto;
+    min-width: 140px;
+    display: inline-flex;
+    justify-content: center;
+}
+
+/* Tabel (Jika digunakan di dashboard) */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+}
+
+th {
+    background: #4A90E2;
+    color: white;
+    padding: 12px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+/* Responsif untuk HP */
+@media (max-width: 480px) {
+    .card {
+        width: 90%;
+        padding: 25px;
+    }
+}
+/* Layout umum dashboard */
+body.dashboard {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 18px;
+    box-sizing: border-box;
+}
+
+.page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.section {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.15);
+}
+
+.section h2 {
+    margin: 0 0 6px 0;
+}
+
+.section .subtext {
+    margin: 0 0 14px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 10px;
+}
+
+.filters label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.filters .field {
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.filters .field input[type="date"],
+.filters .field select,
+.filters .field input[type="text"] {
+    margin-top: 0;
+}
+
+.filters .field input[type="date"] {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+.filters .field input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.filters .field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+.btn-reset-filter {
+    margin-top: 0 !important;
+}
+
+/* Hide kelas select untuk role selain siswa */
+.kelas-select-hidden {
+    display: none !important;
+}
+
+.table-wrapper {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+}
+
+.table-siswa {
+    margin-top: 20px;
+}
+
+table {
+    margin: 0;
+}
+
+td:last-child, th:last-child {
+    text-align: left;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.logout {
+    background: #fff;
+    color: #4A90E2;
+    border: 1px solid #4A90E2;
+    width: auto;
+    min-width: 140px;
+}
+
+.logout:hover {
+    background: #eaf2ff;
+    box-shadow: none;
+}
+
+.card-dashboard {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 24px;
+    width: 100%;
+    max-width: 460px;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    margin: 0 auto;
+}
+
+/* Status info dengan warna yang lebih komunikatif */
+.status-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #eef2f7;
+    border-left: 5px solid #4A90E2; /* Aksen garis di samping */
+    border-radius: 8px;
+    font-size: 0.9em;
+    color: #555;
+    line-height: 1.5;
+}
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding: 16px 0;
+}
+
+.card .app-header {
+    margin-bottom: 25px;
+    padding: 0;
+}
+
+.card hr {
+    margin: 0 0 25px 0;
+    border: none;
+    border-top: 1px solid #e0e0e0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo svg {
+    display: block;
+    width: 48px;
+    height: 48px;
+}
+
+.app-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.app-title h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #2d89ef;
+    line-height: 1.2;
+}
+
+.app-title small {
+    color: #555;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/* Styling Form Siswa */
+.form-siswa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.form-siswa .field {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-siswa label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.form-siswa input,
+.form-siswa select {
+    margin-top: 0;
+}
+
+/* Styling Tombol Edit dan Hapus */
+.btn-edit,
+.btn-hapus {
+    width: auto;
+    min-width: 70px;
+    padding: 8px 16px;
+    margin: 0 4px;
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.btn-edit {
+    background: linear-gradient(to right, #4A90E2, #357ABD);
+    color: white;
+}
+
+.btn-edit:hover {
+    background: linear-gradient(to right, #357ABD, #2a6ba0);
+}
+
+.btn-hapus {
+    background: linear-gradient(to right, #ff4757, #ee5a6f);
+    color: white;
+}
+
+.btn-hapus:hover {
+    background: linear-gradient(to right, #ee5a6f, #dc4a5a);
+}
+
+/* Styling Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h3 {
+    margin: 0 0 20px 0;
+    color: #333;
+    font-size: 22px;
+}
+
+.modal-content .field {
+    margin-bottom: 18px;
+}
+
+.modal-content label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.modal-content input,
+.modal-content select {
+    margin-top: 0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    margin-top: 0;
+}
+
+.btn-cancel {
+    background: #999 !important;
+}
+
+.btn-cancel:hover {
+    background: #777 !important;
+}
+
+/* Styling untuk jumlah siswa */
+td strong {
+    color: #4A90E2;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Responsif untuk mobile */
+@media (max-width: 480px) {
+    .form-siswa .field {
+        min-width: 100%;
+    }
+    
+    .btn-edit,
+    .btn-hapus {
+        width: 100%;
+        margin: 4px 0;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+}

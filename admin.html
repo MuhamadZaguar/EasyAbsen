@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard">
+<div class="page">
+    <div class="app-header">
+        <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 100 100">
+                <rect x="10" y="10" width="80" height="80" rx="15" fill="#2d89ef"/>
+                <path d="M30 52 L45 67 L70 38"
+                      stroke="white"
+                      stroke-width="8"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="app-title">
+            <h1>ESYABSEN</h1>
+            <small>Easy & Smart Attendance System</small>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Manajemen Kelas</h2>
+        <p class="subtext">Tambah, edit, atau hapus data kelas. Lihat jumlah siswa per kelas.</p>
+
+        <div class="form-siswa">
+            <div class="field">
+                <label for="namaKelasBaru">Nama Kelas</label>
+                <input type="text" id="namaKelasBaru" placeholder="Contoh: X RPL 1, XI TKJ 2" required>
+            </div>
+            <button type="button" onclick="tambahKelas()" class="button-inline">Tambah Kelas</button>
+        </div>
+
+        <div class="table-wrapper table-siswa">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Kelas</th>
+                        <th>Jumlah Siswa</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="daftarKelas">
+                    <!-- Data kelas muncul di sini -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal Edit Kelas -->
+    <div id="modalEditKelas" class="modal" onclick="if(event.target === this) tutupModalEditKelas();">
+        <div class="modal-content">
+            <h3>Edit Kelas</h3>
+            <div class="field">
+                <label for="editNamaKelas">Nama Kelas</label>
+                <input type="text" id="editNamaKelas" placeholder="Contoh: X RPL 1, XI TKJ 2" required>
+            </div>
+            <input type="hidden" id="editIndexKelas">
+            <div class="modal-actions">
+                <button type="button" onclick="simpanEditKelas()" class="button-inline">Simpan</button>
+                <button type="button" onclick="tutupModalEditKelas()" class="button-inline btn-cancel">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Manajemen Guru</h2>
+        <p class="subtext">Tambah, edit, atau hapus data guru beserta kelas yang diampu.</p>
+
+        <div class="form-siswa">
+            <div class="field">
+                <label for="namaGuruBaru">Nama Guru</label>
+                <input type="text" id="namaGuruBaru" placeholder="Masukkan nama guru" required>
+            </div>
+            <div class="field">
+                <label for="usernameGuruBaru">Username</label>
+                <input type="text" id="usernameGuruBaru" placeholder="Masukkan username" required>
+            </div>
+            <div class="field">
+                <label for="passwordGuruBaru">Password</label>
+                <input type="password" id="passwordGuruBaru" placeholder="Masukkan password" required>
+            </div>
+            <div class="field">
+                <label for="kelasGuruBaru">Kelas yang Diampu</label>
+                <select id="kelasGuruBaru" required>
+                    <option value="">-- Pilih Kelas --</option>
+                </select>
+            </div>
+            <button type="button" onclick="tambahGuru()" class="button-inline">Tambah Guru</button>
+        </div>
+
+        <div class="table-wrapper table-siswa">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Username</th>
+                        <th>Kelas yang Diampu</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="daftarGuru">
+                    <!-- Data guru muncul di sini -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal Edit Guru -->
+    <div id="modalEditGuru" class="modal" onclick="if(event.target === this) tutupModalEditGuru();">
+        <div class="modal-content">
+            <h3>Edit Guru</h3>
+            <div class="field">
+                <label for="editNamaGuru">Nama Guru</label>
+                <input type="text" id="editNamaGuru" placeholder="Masukkan nama guru" required>
+            </div>
+            <div class="field">
+                <label for="editUsernameGuru">Username</label>
+                <input type="text" id="editUsernameGuru" placeholder="Masukkan username" required>
+            </div>
+            <div class="field">
+                <label for="editPasswordGuru">Password (kosongkan jika tidak diubah)</label>
+                <input type="password" id="editPasswordGuru" placeholder="Masukkan password baru">
+            </div>
+            <div class="field">
+                <label for="editKelasGuru">Kelas yang Diampu</label>
+                <select id="editKelasGuru" required>
+                    <option value="">-- Pilih Kelas --</option>
+                </select>
+            </div>
+            <input type="hidden" id="editIndexGuru">
+            <div class="modal-actions">
+                <button type="button" onclick="simpanEditGuru()" class="button-inline">Simpan</button>
+                <button type="button" onclick="tutupModalEditGuru()" class="button-inline btn-cancel">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Manajemen Siswa</h2>
+        <p class="subtext">Tambah, edit, atau hapus data siswa.</p>
+
+        <div class="form-siswa">
+            <div class="field">
+                <label for="namaSiswaBaru">Nama Siswa</label>
+                <input type="text" id="namaSiswaBaru" placeholder="Masukkan nama siswa" required>
+            </div>
+            <div class="field">
+                <label for="usernameSiswaBaru">Username</label>
+                <input type="text" id="usernameSiswaBaru" placeholder="Masukkan username" required>
+            </div>
+            <div class="field">
+                <label for="passwordSiswaBaru">Password</label>
+                <input type="password" id="passwordSiswaBaru" placeholder="Masukkan password" required>
+            </div>
+            <div class="field">
+                <label for="kelasSiswaBaru">Kelas</label>
+                <select id="kelasSiswaBaru" required>
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="X RPL 1">X RPL 1</option>
+                    <option value="X RPL 2">X RPL 2</option>
+                    <option value="XI RPL 1">XI RPL 1</option>
+                </select>
+            </div>
+            <button type="button" onclick="tambahSiswa()" class="button-inline">Tambah Siswa</button>
+        </div>
+
+        <div class="table-wrapper table-siswa">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Username</th>
+                        <th>Kelas</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="daftarSiswa">
+                    <!-- Data siswa muncul di sini -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal Edit Siswa -->
+    <div id="modalEdit" class="modal" onclick="if(event.target === this) tutupModalEdit();">
+        <div class="modal-content">
+            <h3>Edit Siswa</h3>
+            <div class="field">
+                <label for="editNamaSiswa">Nama Siswa</label>
+                <input type="text" id="editNamaSiswa" placeholder="Masukkan nama siswa" required>
+            </div>
+            <div class="field">
+                <label for="editUsernameSiswa">Username</label>
+                <input type="text" id="editUsernameSiswa" placeholder="Masukkan username" required>
+            </div>
+            <div class="field">
+                <label for="editPasswordSiswa">Password (kosongkan jika tidak diubah)</label>
+                <input type="password" id="editPasswordSiswa" placeholder="Masukkan password baru">
+            </div>
+            <div class="field">
+                <label for="editKelasSiswa">Kelas</label>
+                <select id="editKelasSiswa" required>
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="X RPL 1">X RPL 1</option>
+                    <option value="X RPL 2">X RPL 2</option>
+                    <option value="XI RPL 1">XI RPL 1</option>
+                </select>
+            </div>
+            <input type="hidden" id="editIndex">
+            <div class="modal-actions">
+                <button type="button" onclick="simpanEditSiswa()" class="button-inline">Simpan</button>
+                <button type="button" onclick="tutupModalEdit()" class="button-inline btn-cancel">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Rekap Absensi</h2>
+        <p class="subtext">Lihat rekap kehadiran siswa berdasarkan filter.</p>
+
+        <div class="filters">
+            <div class="field">
+                <label for="filterKelas" id="labelFilterKelas">Filter Kelas</label>
+                <select id="filterKelas" aria-label="Filter Kelas" aria-labelledby="labelFilterKelas" title="Filter Kelas" onchange="tampilkanRekap()">
+                    <option value="all">Semua Kelas</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="filterNama" id="labelFilterNama">Filter Nama Siswa</label>
+                <select id="filterNama" aria-label="Filter Nama Siswa" aria-labelledby="labelFilterNama" title="Filter Nama Siswa" onchange="tampilkanRekap()">
+                    <option value="all">Semua Siswa</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="filterTanggalDari" id="labelFilterTanggalDari">Tanggal Dari</label>
+                <input type="date" id="filterTanggalDari" aria-label="Tanggal Dari" aria-labelledby="labelFilterTanggalDari" title="Tanggal Dari" onchange="tampilkanRekap()">
+            </div>
+            <div class="field">
+                <label for="filterTanggalSampai" id="labelFilterTanggalSampai">Tanggal Sampai</label>
+                <input type="date" id="filterTanggalSampai" aria-label="Tanggal Sampai" aria-labelledby="labelFilterTanggalSampai" title="Tanggal Sampai" onchange="tampilkanRekap()">
+            </div>
+            <div class="field">
+                <label for="filterStatus" id="labelFilterStatus">Filter Status</label>
+                <select id="filterStatus" aria-label="Filter Status" aria-labelledby="labelFilterStatus" title="Filter Status" onchange="tampilkanRekap()">
+                    <option value="all">Semua Status</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Alfa">Alfa</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>&nbsp;</label>
+                <button type="button" onclick="resetFilter()" class="button-inline btn-reset-filter">Reset Filter</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Kelas</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="rekapAbsensi">
+                    <!-- Data muncul di sini -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="button-inline" onclick="hapusRekap()">Reset Data</button>
+        <button class="logout" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Inisialisasi kelas default jika belum ada
+    if (!localStorage.getItem("dataKelas") || JSON.parse(localStorage.getItem("dataKelas")).length === 0) {
+        const kelasDefault = ["X RPL 1", "X RPL 2", "XI RPL 1"];
+        localStorage.setItem("dataKelas", JSON.stringify(kelasDefault));
+    }
+    
+    tampilkanDaftarKelas();
+    isiSelectKelas();
+    tampilkanDaftarGuru();
+    tampilkanDaftarSiswa();
+    isiFilterKelas();
+    isiFilterNama();
+    tampilkanRekap();
+</script>
+</body>
+</html>
+
